@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Harshvardhansinh & Jignaba - Scrollytelling Invite</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cinzel (Royal), Cormorant Garamond (Editorial/Italics), Montserrat (Clean), Noto Sans Gujarati (Unclipped) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- ENGINE INJECTION: Lenis (Smooth Scroll) & GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --color-bg: #030303;
+      --color-text: #ffffff;
+      --color-gold-light: #F9F1D8;
+      --color-gold-mid: #D4AF37;
+      --color-gold-dark: #8A6B1C;
+      --gradient-luxury: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold-mid) 50%, var(--color-gold-dark) 100%);
+    }
+
+    /* Lenis Smooth Scrolling Standard CSS */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+    .lenis.lenis-smooth iframe { pointer-events: none; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Montserrat', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      cursor: none; 
+    }
+
+    /* Custom Luxury Cursor */
+    #cursor-dot {
+      position: fixed; top: 0; left: 0; width: 4px; height: 4px;
+      background-color: var(--color-gold-light); border-radius: 50%;
+      pointer-events: none; z-index: 99999; transform: translate(-50%, -50%); mix-blend-mode: difference;
+    }
+    #cursor-ring {
+      position: fixed; top: 0; left: 0; width: 32px; height: 32px;
+      border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 50%;
+      pointer-events: none; z-index: 99998; transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      body { cursor: auto; }
+      #cursor-dot, #cursor-ring { display: none; }
+    }
+
+    /* Cinematic Film Grain Overlay */
+    .film-grain {
+      position: fixed; inset: 0; z-index: 9900; pointer-events: none; opacity: 0.05;
+      background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');
+    }
+
+    /* Typography Classes */
+    .font-royal { font-family: 'Cinzel', serif; text-transform: uppercase; }
+    .font-editorial { font-family: 'Cormorant Garamond', serif; }
+    .font-sans-clean { font-family: 'Montserrat', sans-serif; }
+    
+    /* DEFINITIVE FIX for Gujarati Font Clipping */
+    .font-gujarati { font-family: 'Noto Sans Gujarati', sans-serif !important; }
+    .lang-gu { line-height: 1.6 !important; padding-top: 0.15em !important; padding-bottom: 0.15em !important; display: inline-block; word-break: break-word; }
+
+    ::-webkit-scrollbar { width: 0px; background: transparent; }
+
+    .text-gradient { background: var(--gradient-luxury); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Ultra Luxury Glass Panels */
+    .glass-luxury {
+      background: rgba(10, 10, 10, 0.4); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(212, 175, 55, 0.15); border-top: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.05);
+    }
+    
+    /* Minimalist Input Fields */
+    .input-luxury {
+      background: transparent; border: none; border-bottom: 1px solid rgba(212, 175, 55, 0.3); border-radius: 0; color: white; padding: 12px 0; transition: border-color 0.3s;
+    }
+    .input-luxury:focus { outline: none; border-bottom: 1px solid var(--color-gold-mid); }
+    .input-luxury::placeholder { color: rgba(255,255,255,0.3); font-weight: 300; }
+
+    /* Custom Radio Buttons */
+    .rsvp-radio input[type="radio"] { display: none; }
+    .rsvp-radio label { border: 1px solid rgba(212,175,55,0.3); padding: 10px 20px; border-radius: 30px; cursor: pointer; transition: all 0.3s; color: rgba(255,255,255,0.5); font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; }
+    .rsvp-radio input[type="radio"]:checked + label { border-color: var(--color-gold-mid); color: #fff; background: rgba(212,175,55,0.1); }
+
+    /* Timeline Vertical Scroll CSS */
+    .timeline-row { will-change: transform, opacity; }
+    .timeline-dot { transition: all 0.4s ease-out; }
+
+    /* Text Scrub Classes */
+    .scrub-text p { opacity: 0.2; transition: opacity 0.1s; will-change: opacity; }
+    .scrub-text p.active-scrub { opacity: 1; color: var(--color-gold-mid); text-shadow: 0 0 20px rgba(212,175,55,0.3); }
+
+    /* Marquee */
+    .marquee-container { overflow: hidden; white-space: nowrap; width: 100%; }
+    .marquee-content { display: inline-block; padding-left: 100%; animation: marquee 30s linear infinite; }
+    @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+  </style>
+</head>
+<body class="bg-[#030303] text-white">
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div class="film-grain"></div>
+
+  <!-- Audio Element -->
+  <audio id="bg-music" src="Indian 1.wav" loop></audio>
+
+  <!-- CINEMATIC SPLASH SCREEN -->
+  <div id="splash-screen" class="fixed inset-0 z-[200] bg-[#030303] flex flex-col items-center justify-center p-4 text-center transition-transform duration-1000 origin-bottom">
+    <div class="absolute inset-0 opacity-30" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80'); background-size: cover; background-position: center; filter: grayscale(100%) contrast(1.2);"></div>
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+    
+    <div class="z-10 w-full max-w-2xl flex flex-col items-center justify-center relative">
+      <div class="w-px h-16 bg-gradient-to-b from-transparent to-[#d4af37] mb-6 splash-item opacity-0 transform -translate-y-10"></div>
+      
+      <p class="font-sans-clean text-[#d4af37] text-xs md:text-sm tracking-[0.4em] uppercase mb-6 splash-item opacity-0">
+        <span class="lang-en">A Royal Union</span>
+        <span class="lang-gu hidden font-gujarati tracking-widest text-lg font-bold">રાજવી સંગમ</span>
+      </p>
+      
+      <h1 class="font-editorial italic text-6xl md:text-8xl lg:text-9xl tracking-tight leading-none mb-4 splash-item opacity-0 transform translate-y-10 text-gradient font-light">
+        <span class="lang-en">H & J</span>
+        <span class="lang-gu hidden font-gujarati tracking-normal px-2">હ & જી</span>
+      </h1>
+      
+      <p class="font-sans-clean text-[9px] md:text-xs tracking-[0.5em] text-gray-400 mb-12 splash-item opacity-0 uppercase">
+        <span class="lang-en">09 . 03 . 2026 &nbsp;&nbsp;|&nbsp;&nbsp; Godhavi</span>
+        <span class="lang-gu hidden font-gujarati text-sm tracking-wider">૦૯ . ૦૩ . ૨૦૨૬ &nbsp;&nbsp;|&nbsp;&nbsp; ગોધાવી</span>
+      </p>
+
+      <div class="w-48 md:w-64 h-[1px] bg-white/10 relative mb-10 splash-item opacity-0 overflow-hidden">
+        <div id="loader-progress" class="absolute top-0 left-0 h-full bg-[var(--gradient-luxury)] w-0"></div>
+      </div>
+
+      <button id="btn-open-invitation" class="opacity-0 splash-item magnetic-btn group relative px-10 py-4 border border-[#d4af37]/30 rounded-full overflow-hidden font-sans-clean font-light tracking-[0.3em] text-[10px] uppercase text-[#d4af37] hover:text-black transition-colors duration-700 cursor-pointer pointer-events-none hover-trigger">
+        <div class="absolute inset-0 bg-[var(--gradient-luxury)] translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-in-out"></div>
+        <span class="relative z-10 flex items-center gap-4">
+          <span class="lang-en font-bold">Enter Experience</span>
+          <span class="lang-gu hidden font-gujarati text-[13px] tracking-widest font-bold">પ્રવેશ કરો</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="main-app" class="hidden opacity-0 min-h-screen relative pb-20 md:pb-0">
+    
+    <!-- Controls (Lang, Audio) -->
+    <div class="fixed top-4 right-4 md:top-10 md:right-10 z-[160] flex items-center gap-3 md:gap-4">
+      <button id="btn-toggle-lang" class="w-10 h-10 md:w-12 md:h-12 rounded-full glass-luxury flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer text-xs font-sans-clean tracking-widest uppercase text-[#d4af37] hover-trigger shadow-xl">
+        <span id="lang-label" class="font-gujarati text-sm font-bold">ગુજ</span>
+      </button>
+      <button id="btn-toggle-audio" class="w-10 h-10 md:w-12 md:h-12 rounded-full glass-luxury flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer text-[#d4af37] hover-trigger shadow-xl">
+        <i id="audio-icon-mute" class="ph-light ph-speaker-slash text-xl md:text-2xl"></i>
+      </button>
+    </div>
+
+    <!-- Live Event Status -->
+    <div class="fixed top-4 left-4 md:top-10 md:left-10 z-[90] glass-luxury px-4 md:px-5 py-2 md:py-2.5 rounded-full flex items-center gap-2 md:gap-3 shadow-xl">
+      <div class="w-1.5 h-1.5 rounded-full bg-[#d4af37] animate-pulse shadow-[0_0_8px_#d4af37]"></div>
+      <span class="text-[#d4af37] text-[8px] md:text-[10px] font-sans-clean tracking-[0.3em] uppercase flex gap-1 md:gap-2">
+        <span class="lang-en font-bold">Live</span>
+        <span class="lang-gu hidden font-gujarati font-bold tracking-widest">લાઇવ</span>
+        <span class="text-white/40">|</span>
+        <span id="live-status-text" class="text-gray-200">
+          <span class="lang-en">Awaiting Arrival</span>
+          <span class="lang-gu hidden font-gujarati">આગમનની રાહ</span>
+        </span>
+      </span>
+    </div>
+
+    <!-- SCENE 1: THE HERO SCRUB (Pins to screen, text splits apart, background zooms in) -->
+    <section id="hero-pin" class="pin-container bg-[#030303] flex flex-col items-center justify-center z-10 min-h-[100svh]">
+      
+      <div class="absolute inset-0 z-0 w-full h-full overflow-hidden" id="hero-bg-zoom">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=2000" alt="Hero BG" class="w-full h-full object-cover object-center" style="filter: brightness(0.4) contrast(1.1) sepia(0.2) hue-rotate(-10deg);">
+        <div class="absolute inset-0 bg-black opacity-0" id="hero-bg-fade"></div>
+      </div>
+
+      <div class="relative z-10 w-full flex flex-col items-center justify-center h-full px-4 text-center pt-20 pb-10">
+        
+        <div class="mb-4 md:mb-10" id="hero-top-text">
+          <p class="font-sans-clean text-[#d4af37] text-[8px] md:text-[11px] tracking-[0.3em] md:tracking-[0.4em] uppercase flex flex-col md:flex-row items-center gap-2 md:gap-4">
+            <span class="w-8 md:w-12 h-px bg-[#d4af37]/50 hidden md:block"></span>
+            <span>
+              <span class="lang-en">With Blessings of Narnarayan Dev</span>
+              <span class="lang-gu hidden font-gujarati tracking-widest text-sm">નરનારાયણ દેવની કૃપાથી</span>
+            </span>
+            <span class="w-8 md:w-12 h-px bg-[#d4af37]/50 hidden md:block"></span>
+          </p>
+        </div>
+
+        <div class="w-full max-w-[100vw] flex flex-col items-center justify-center relative">
+          <!-- Text that will fly UP on scroll -->
+          <!-- Fluid sizing for responsiveness -->
+          <h1 id="hero-name-1" class="font-royal text-[11vw] sm:text-7xl md:text-8xl lg:text-[7vw] text-white w-full uppercase tracking-widest leading-none z-10 px-2 break-words">
+            <span class="lang-en block">Harshvardhansinh</span>
+            <span class="lang-gu hidden font-gujarati block font-bold tracking-normal">હર્ષવર્ધનસિંહ</span>
+          </h1>
+          
+          <!-- Text that will fly DOWN on scroll -->
+          <h1 id="hero-name-2" class="font-editorial italic text-[16vw] sm:text-8xl md:text-[10vw] lg:text-[9vw] text-gradient w-full leading-none z-20 drop-shadow-2xl font-light -mt-[4vw] sm:-mt-6 md:-mt-[3vw]">
+            <span class="lang-en block">Jignaba</span>
+            <span class="lang-gu hidden font-gujarati block font-bold tracking-tight not-italic">જીજ્ઞાબા</span>
+          </h1>
+        </div>
+
+        <div class="mt-8 md:mt-12 flex flex-col items-center gap-6 md:gap-8" id="hero-bottom-text">
+          <div class="glass-luxury px-6 md:px-8 py-3 md:py-4 rounded-full flex items-center gap-4 md:gap-6">
+            <span class="font-sans-clean text-[8px] md:text-[11px] tracking-[0.2em] md:tracking-[0.3em] text-white uppercase font-light">
+              <span class="lang-en font-bold">09 March 2026</span>
+              <span class="lang-gu hidden font-gujarati font-bold text-[11px] md:text-[13px]">૦૯ માર્ચ ૨૦૨૬</span>
+            </span>
+            <div class="w-1 h-1 md:w-1.5 md:h-1.5 bg-[#d4af37] rounded-full rotate-45"></div>
+            <span class="font-sans-clean text-[8px] md:text-[11px] tracking-[0.2em] md:tracking-[0.3em] text-white uppercase font-light">
+              <span class="lang-en font-bold">Godhavi</span>
+              <span class="lang-gu hidden font-gujarati font-bold text-[11px] md:text-[13px]">ગોધાવી</span>
+            </span>
+          </div>
+
+          <!-- Cinematic Teaser Button -->
+          <button id="btn-play-teaser" class="hover-trigger magnetic-btn w-14 h-14 md:w-20 md:h-20 rounded-full border border-[#d4af37]/30 flex items-center justify-center hover:bg-[#d4af37] hover:text-black text-[#d4af37] transition-all duration-700 cursor-pointer glass-luxury z-30 group relative">
+            <i class="ph-light ph-play text-xl md:text-3xl ml-1 group-hover:scale-110 transition-transform"></i>
+          </button>
+        </div>
+
+      </div>
+      
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 md:gap-4 opacity-70 z-20" id="hero-scroll-indicator">
+        <span class="font-sans-clean text-[6px] md:text-[7px] uppercase tracking-[0.4em] md:tracking-[0.5em] text-[#d4af37]">
+          <span class="lang-en font-bold">Scroll</span>
+          <span class="lang-gu hidden font-gujarati text-[9px] md:text-[10px] tracking-widest font-bold">સ્ક્રોલ</span>
+        </span>
+        <div class="w-px h-10 md:h-16 bg-white/10 overflow-hidden relative">
+          <div class="w-full h-1/2 bg-[var(--gradient-luxury)] absolute top-0 transform -translate-y-full animate-[scroll-down_2s_ease-in-out_infinite]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: THE COUPLE (Normal Scroll Flow) -->
+    <section id="couple" class="py-24 md:py-32 px-4 md:px-12 bg-[#030303] relative z-20">
+      <div class="absolute top-0 right-0 w-[50vw] h-[50vw] bg-[#d4af37] opacity-[0.02] blur-[100px] md:blur-[150px] rounded-full pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto relative">
+        <div class="mb-16 md:mb-32 py-4 text-center gsap-fade-up">
+          <h2 class="font-editorial italic text-4xl md:text-8xl text-white opacity-40 tracking-wider font-light mb-1 md:mb-2">
+            <span class="lang-en">Two Souls</span>
+            <span class="lang-gu hidden font-gujarati tracking-normal font-bold">બે જીવ</span>
+          </h2>
+          <h2 class="font-royal text-2xl md:text-5xl text-[#d4af37] tracking-[0.3em] uppercase relative z-10">
+            <span class="lang-en">One Destiny</span>
+            <span class="lang-gu hidden font-gujarati tracking-normal font-bold">એક મંઝિલ</span>
+          </h2>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-32">
+          <!-- Groom -->
+          <div class="flex flex-col gap-6 md:gap-8 w-full gsap-fade-up">
+            <div class="w-full aspect-[3/4] bg-[#0a0a0a] p-2 border border-[#d4af37]/20 overflow-hidden">
+              <img src="Groom.jpeg" alt="Groom" class="img-parallax w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 object-top" onerror="this.src='https://images.unsplash.com/photo-1610174098634-1188092abde5?auto=format&fit=crop&q=80'"/>
+            </div>
+            <div class="flex flex-col items-center lg:items-start text-center lg:text-left px-2">
+              <p class="font-sans-clean text-[#d4af37] text-[8px] md:text-[9px] tracking-[0.5em] uppercase mb-3 md:mb-4 font-bold">
+                <span class="lang-en">The Groom</span>
+                <span class="lang-gu hidden font-gujarati tracking-widest font-bold text-[10px] md:text-xs">વરરાજા</span>
+              </p>
+              <h3 class="font-editorial italic text-3xl sm:text-4xl md:text-6xl text-white tracking-wide mb-3 md:mb-4 font-light">
+                <span class="lang-en">Harshvardhansinh</span>
+                <span class="lang-gu hidden font-gujarati font-bold block pb-1 md:pb-2">હર્ષવર્ધનસિંહ</span>
+              </h3>
+              <p class="font-sans-clean text-gray-400 text-[11px] md:text-sm leading-[2em] font-light max-w-md">
+                <span class="lang-en">Carrying forward the proud legacy of the Vaghela family. A blend of modern vision rooted deeply in royal heritage and traditions.</span>
+                <span class="lang-gu hidden font-gujarati text-[13px] md:text-[15px] tracking-wide font-bold">વાઘેલા પરિવારની ગૌરવશાળી વિરાસતને આગળ ધપાવતા. આધુનિક દ્રષ્ટિ અને રાજવી પરંપરાઓનો સુંદર સંગમ.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Bride -->
+          <div class="flex flex-col gap-6 md:gap-8 w-full lg:mt-40 gsap-fade-up">
+            <div class="w-full aspect-[3/4] bg-[#0a0a0a] p-2 border border-[#d4af37]/20 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1596450514735-717bdc676e1e?auto=format&fit=crop&q=80" alt="Bride" class="img-parallax w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 object-top" />
+            </div>
+            <div class="flex flex-col items-center lg:items-end text-center lg:text-right px-2">
+              <p class="font-sans-clean text-[#d4af37] text-[8px] md:text-[9px] tracking-[0.5em] uppercase mb-3 md:mb-4 font-bold">
+                <span class="lang-en">The Bride</span>
+                <span class="lang-gu hidden font-gujarati tracking-widest font-bold text-[10px] md:text-xs">કન્યા</span>
+              </p>
+              <h3 class="font-editorial italic text-4xl md:text-6xl text-white tracking-wide mb-3 md:mb-4 font-light">
+                <span class="lang-en">Jignaba</span>
+                <span class="lang-gu hidden font-gujarati font-bold block pb-1 md:pb-2">જીજ્ઞાબા</span>
+              </h3>
+              <p class="font-sans-clean text-gray-400 text-[11px] md:text-sm leading-[2em] font-light max-w-md">
+                <span class="lang-en">The heart of the Jadeja family. Embodying grace, elegance, and warmth, she brings light and joy to every step of this beautiful journey.</span>
+                <span class="lang-gu hidden font-gujarati text-[13px] md:text-[15px] tracking-wide font-bold">જાડેજા પરિવારનું હૃદય. અદભુત સંસ્કાર, સુંદરતા અને સ્નેહની મૂર્તિ, જે આ યાત્રાને સોનેરી બનાવશે.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: THE VERTICAL SCROLLYTELLING TIMELINE -->
+    <section id="schedule" class="py-24 md:py-48 relative bg-[#030303] border-y border-white/5 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 md:px-12 relative z-10">
+        
+        <!-- Header perfectly matched to uploaded image -->
+        <div class="w-full flex flex-col items-start mb-16 md:mb-32 gsap-fade-up pl-2 md:pl-0">
+           <h2 class="font-massive text-5xl md:text-8xl text-white uppercase tracking-wider leading-none mb-4 md:mb-6">
+             <span class="lang-en">The Timeline</span>
+             <span class="lang-gu hidden font-gujarati tracking-normal pb-2 block">માંગલિક પ્રસંગો</span>
+           </h2>
+           <button onclick="window.downloadWeddingCalendar()" class="hover-trigger font-sans-clean text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase text-[#d4af37] border-b border-[#d4af37]/30 pb-2 hover:text-white hover:border-white transition-colors flex items-center gap-2 md:gap-3 cursor-pointer">
+             <i class="ph-bold ph-calendar-plus text-base md:text-lg"></i>
+             <span class="lang-en">Save to Calendar</span>
+             <span class="lang-gu hidden font-gujarati text-xs tracking-widest font-bold">કેલેન્ડરમાં ઉમેરો</span>
+           </button>
+        </div>
+
+        <div class="relative w-full pb-10" id="timeline-container">
+          <!-- The Glowing Center Line (Aligned left on mobile, center on desktop) -->
+          <div class="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-px bg-white/10 md:-translate-x-1/2"></div>
+          <div class="absolute left-[20px] md:left-1/2 top-0 w-px bg-[#d4af37] md:-translate-x-1/2 shadow-[0_0_15px_#d4af37]" id="timeline-progress-line" style="height: 0%;"></div>
+
+          <!-- Event 1 -->
+          <div class="timeline-row flex flex-col md:flex-row items-start md:items-center justify-between w-full mb-24 md:mb-32 group relative">
+             <div class="timeline-dot absolute left-[20px] md:left-1/2 w-4 h-4 bg-[#030303] border-2 border-white/20 rounded-full transform -translate-x-[7px] md:-translate-x-1/2 mt-8 md:mt-0 z-10"></div>
+             
+             <!-- Left Side (Mobile: Pushed Right of Line) -->
+             <div class="timeline-content-left w-full md:w-[45%] pl-14 md:pl-0 text-left md:text-right md:pr-16 flex flex-col items-start md:items-end justify-center opacity-0 translate-y-10">
+                <span class="font-royal text-5xl md:text-8xl text-[#d4af37] opacity-40 mb-2 leading-none block">01</span>
+                <span class="font-sans-clean text-[9px] md:text-[10px] font-bold tracking-widest uppercase text-white bg-white/10 px-4 py-1.5 rounded-full w-max mb-3 md:mb-4">
+                  <span class="lang-en">7 Mar 2026</span><span class="lang-gu hidden font-gujarati">૭ માર્ચ</span>
+                </span>
+                <h4 class="font-royal text-2xl sm:text-3xl md:text-4xl text-white tracking-widest mb-3">
+                  <span class="lang-en">Vel Prasthan</span>
+                  <span class="lang-gu hidden font-gujarati font-bold">વેલ પ્રસ્થાન</span>
+                </h4>
+                <p class="font-sans-clean text-xs md:text-sm text-gray-400 tracking-widest flex items-center gap-2 uppercase">
+                  <i class="ph ph-clock"></i> 
+                  <span class="lang-en">9:30 AM</span>
+                  <span class="lang-gu hidden font-gujarati font-bold text-xs">સવારે ૯:૩૦</span>
+                </p>
+             </div>
+
+             <!-- Right Side -->
+             <div class="timeline-content-right w-full md:w-[45%] pl-14 md:pl-16 pt-6 md:pt-0 opacity-0 translate-y-10">
+                <div class="glass-luxury p-6 md:p-8 relative overflow-hidden rounded-xl shadow-2xl hover:border-[#d4af37]/50 transition-colors duration-500">
+                  <p class="font-sans-clean text-xs md:text-sm text-gray-300 leading-[2em] font-light mb-4 md:mb-6">
+                    <span class="lang-en">The joyful departure of the groom's family to commence the wedding festivities.</span>
+                    <span class="lang-gu hidden font-gujarati text-[13px] md:text-[15px] tracking-wide font-bold">લગ્ન પ્રસંગની શુભ શરૂઆત અને વરરાજાનું ઢોલ-નગારા સાથે પ્રસ્થાન.</span>
+                  </p>
+                  <div class="flex items-start gap-3 md:gap-4 border-t border-white/10 pt-4">
+                    <i class="ph-light ph-map-pin text-lg md:text-xl text-[#d4af37]"></i>
+                    <span class="font-sans-clean text-[9px] md:text-[10px] tracking-[0.2em] text-gray-400 uppercase leading-relaxed font-bold">
+                      <span class="lang-en">Groom's Residence, Godhavi</span>
+                      <span class="lang-gu hidden font-gujarati text-[11px] md:text-[12px]">વરરાજાનું નિવાસસ્થાન, ગોધાવી</span>
+                    </span>
+                  </div>
+                </div>
+             </div>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="timeline-row flex flex-col md:flex-row-reverse items-start md:items-center justify-between w-full mb-24 md:mb-32 group relative">
+             <div class="timeline-dot absolute left-[20px] md:left-1/2 w-4 h-4 bg-[#030303] border-2 border-white/20 rounded-full transform -translate-x-[7px] md:-translate-x-1/2 mt-8 md:mt-0 z-10"></div>
+             
+             <!-- Right Side (Reversed on Desktop, Mobile: Pushed Right of Line) -->
+             <div class="timeline-content-right w-full md:w-[45%] pl-14 md:pl-16 text-left flex flex-col items-start justify-center opacity-0 translate-y-10">
+                <span class="font-royal text-5xl md:text-8xl text-[#ff2a5f] opacity-40 mb-2 leading-none block">02</span>
+                <span class="font-sans-clean text-[9px] md:text-[10px] font-bold tracking-widest uppercase text-white bg-[#ff2a5f]/20 border border-[#ff2a5f]/30 px-4 py-1.5 rounded-full w-max mb-3 md:mb-4">
+                  <span class="lang-en">8 Mar 2026</span><span class="lang-gu hidden font-gujarati">૮ માર્ચ</span>
+                </span>
+                <h4 class="font-royal text-2xl sm:text-3xl md:text-4xl text-white tracking-widest mb-3 leading-tight">
+                  <span class="lang-en">Rituals & Garba</span>
+                  <span class="lang-gu hidden font-gujarati font-bold">પ્રસંગો અને ગરબા</span>
+                </h4>
+             </div>
+
+             <!-- Left Side -->
+             <div class="timeline-content-left w-full md:w-[45%] pl-14 md:pl-0 md:pr-16 pt-6 md:pt-0 opacity-0 translate-y-10">
+                <div class="glass-luxury p-6 md:p-8 relative overflow-hidden rounded-xl shadow-2xl hover:border-[#ff2a5f]/50 transition-colors duration-500">
+                  <div class="absolute top-0 right-0 w-32 h-32 bg-[#ff2a5f] opacity-5 blur-3xl rounded-full pointer-events-none"></div>
+                  <div class="space-y-3 md:space-y-4 font-sans-clean text-[10px] sm:text-[11px] md:text-[13px] font-light text-gray-300 uppercase tracking-widest">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-2 md:pb-3">
+                      <span class="lang-en text-[#d4af37] font-bold">Ganesh Sthapan</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold text-[#d4af37]">ગણેશ સ્થાપન</span>
+                      <span><span class="lang-en font-bold">7:55 AM</span><span class="lang-gu hidden font-gujarati text-[10px] md:text-xs font-bold">૭:૫૫ AM</span></span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/10 pb-2 md:pb-3">
+                      <span class="lang-en text-[#d4af37] font-bold">Mandap Muhurat</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold text-[#d4af37]">મંડપ મુહૂર્ત</span>
+                      <span><span class="lang-en font-bold">8:30 AM</span><span class="lang-gu hidden font-gujarati text-[10px] md:text-xs font-bold">૮:૩૦ AM</span></span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/10 pb-2 md:pb-3">
+                      <span class="lang-en text-[#d4af37] font-bold">Grahshanti</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold text-[#d4af37]">ગ્રહશાંતિ</span>
+                      <span><span class="lang-en font-bold">2:00 PM</span><span class="lang-gu hidden font-gujarati text-[10px] md:text-xs font-bold">૨:૦૦ PM</span></span>
+                    </div>
+                    <div class="flex justify-between items-center text-white pt-1 md:pt-2">
+                      <span class="lang-en text-xs md:text-sm text-[#ff2a5f] font-bold">Raas Garba</span><span class="lang-gu hidden font-gujarati text-[14px] md:text-[16px] text-[#ff2a5f] font-bold">રાસ ગરબા</span>
+                      <span><span class="lang-en font-bold">9:00 PM</span><span class="lang-gu hidden font-gujarati text-[10px] md:text-xs font-bold">૯:૦૦ PM</span></span>
+                    </div>
+                  </div>
+                </div>
+             </div>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="timeline-row flex flex-col md:flex-row items-start md:items-center justify-between w-full group relative">
+             <div class="timeline-dot absolute left-[20px] md:left-1/2 w-4 h-4 bg-[#030303] border-2 border-white/20 rounded-full transform -translate-x-[7px] md:-translate-x-1/2 mt-8 md:mt-0 z-10"></div>
+             
+             <!-- Left Side -->
+             <div class="timeline-content-left w-full md:w-[45%] pl-14 md:pl-0 text-left md:text-right md:pr-16 flex flex-col items-start md:items-end justify-center opacity-0 translate-y-10">
+                <span class="font-royal text-5xl md:text-8xl text-transparent bg-clip-text bg-[var(--gradient-luxury)] opacity-80 mb-2 leading-none block">03</span>
+                <span class="font-sans-clean text-[9px] md:text-[10px] font-bold tracking-widest uppercase text-black bg-gradient-to-r from-[#BF953F] to-[#FCF6BA] px-4 py-1.5 rounded-full w-max mb-3 md:mb-4 md:ml-auto">
+                  <span class="lang-en">9 Mar 2026</span><span class="lang-gu hidden font-gujarati font-bold">૯ માર્ચ</span>
+                </span>
+                <h4 class="font-royal text-2xl sm:text-3xl md:text-4xl text-white tracking-widest mb-3">
+                  <span class="lang-en">The Wedding Day</span>
+                  <span class="lang-gu hidden font-gujarati font-bold">અવસર આનંદના</span>
+                </h4>
+             </div>
+
+             <!-- Right Side -->
+             <div class="timeline-content-right w-full md:w-[45%] pl-14 md:pl-16 pt-6 md:pt-0 opacity-0 translate-y-10">
+                <div class="glass-luxury p-6 md:p-8 relative overflow-hidden rounded-xl shadow-2xl border-t border-[#d4af37]/40 hover:shadow-[0_20px_50px_rgba(212,175,55,0.15)] transition-all duration-500">
+                  <div class="absolute inset-0 bg-gradient-to-br from-[#d4af37]/5 to-transparent pointer-events-none"></div>
+                  
+                  <div class="space-y-4 md:space-y-6 font-sans-clean text-[10px] sm:text-[11px] md:text-[13px] font-light text-gray-300 uppercase tracking-widest relative z-10">
+                    <div class="flex items-center justify-between pb-3 md:pb-4 border-b border-white/10">
+                      <div class="flex items-center gap-3 md:gap-4">
+                        <i class="ph-light ph-horse text-xl md:text-2xl text-[#d4af37]"></i>
+                        <span class="lang-en text-white font-bold">Fuleku</span><span class="lang-gu hidden font-gujarati text-[13px] md:text-[15px] font-bold text-white">ફુલેકુ</span>
+                      </div>
+                      <span><span class="lang-en font-bold">6:30 PM</span><span class="lang-gu hidden font-gujarati text-[10px] md:text-xs font-bold">૬:૩૦ PM</span></span>
+                    </div>
+                    <div class="flex items-center justify-between pb-3 md:pb-4 border-b border-white/10">
+                      <div class="flex items-center gap-3 md:gap-4">
+                        <i class="ph-light ph-bowl-food text-xl md:text-2xl text-[#d4af37]"></i>
+                        <span class="lang-en text-white font-bold">Wedding Feast</span><span class="lang-gu hidden font-gujarati text-[13px] md:text-[15px] font-bold text-white">સ્વરૂચિ ભોજન</span>
+                      </div>
+                      <span><span class="lang-en font-bold">7:00 PM</span><span class="lang-gu hidden font-gujarati text-[10px] md:text-xs font-bold">૭:૦૦ PM</span></span>
+                    </div>
+                    <div class="flex items-center justify-between pt-1 md:pt-2">
+                      <div class="flex items-center gap-3 md:gap-4">
+                        <i class="ph-light ph-hands-clapping text-xl md:text-2xl text-[#d4af37]"></i>
+                        <span class="lang-en text-white font-medium text-xs md:text-sm font-bold">Hast Melap</span><span class="lang-gu hidden font-gujarati text-[14px] md:text-[17px] font-bold text-[#d4af37]">હસ્ત મેળાપ</span>
+                      </div>
+                      <span class="text-[#d4af37] font-bold border border-[#d4af37]/30 px-2 md:px-3 py-1 rounded-full"><span class="lang-en">7:30 PM</span><span class="lang-gu hidden font-gujarati text-[10px] md:text-xs">૭:૩૦ PM</span></span>
+                    </div>
+                  </div>
+                </div>
+             </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: THE VENUE DIVE (Map zooms deeply as card comes up) -->
+    <section id="venue" class="py-24 md:py-32 relative flex items-center justify-center overflow-hidden border-b border-white/5 bg-[#030303] min-h-[100svh]">
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover opacity-20" id="venue-map-img" style="filter: sepia(1) hue-rotate(10deg) saturate(200%) brightness(0.4); mix-blend-mode: screen; transform-origin: center;" alt="Map Abstract">
+      </div>
+      
+      <div class="max-w-3xl mx-auto relative z-10 w-full px-4 flex flex-col items-center">
+        <div class="glass-luxury p-8 md:p-20 w-full text-center shadow-2xl relative overflow-hidden rounded-sm" id="venue-card">
+          
+          <div class="absolute top-4 right-4 md:top-8 md:right-8 bg-white/5 border border-white/10 rounded-full px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 md:gap-3">
+            <div class="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-[#d4af37] animate-pulse"></div>
+            <span class="text-[#d4af37] text-[7px] md:text-[8px] font-sans-clean font-bold tracking-[0.3em] uppercase flex items-center gap-1">
+              <span id="parking-perc">65</span>% 
+              <span class="lang-en">Parking</span>
+              <span class="lang-gu hidden font-gujarati tracking-widest font-bold text-[9px]">પાર્કિંગ</span>
+            </span>
+          </div>
+
+          <i class="ph-light ph-map-pin text-3xl md:text-5xl text-[#d4af37] mb-6 md:mb-8 inline-block opacity-80 mt-6 md:mt-0"></i>
+          
+          <h2 class="font-editorial italic text-4xl sm:text-5xl md:text-7xl text-white mb-2 tracking-wide font-light">
+            <span class="lang-en">The Venue</span>
+            <span class="lang-gu hidden font-gujarati tracking-normal pb-2 block font-bold">શુભ સ્થળ</span>
+          </h2>
+          <div class="w-px h-8 md:h-12 bg-gradient-to-b from-transparent via-[#d4af37] to-transparent mx-auto my-6 md:my-8"></div>
+          
+          <p class="font-royal text-lg md:text-2xl text-white tracking-[0.2em] mb-4">
+            <span class="lang-en">Godhavi Village</span>
+            <span class="lang-gu hidden font-gujarati tracking-widest font-bold">ગોધાવી ગામ</span>
+          </p>
+          <p class="font-sans-clean text-[9px] md:text-xs text-gray-400 mb-8 md:mb-12 tracking-[0.3em] md:tracking-[0.4em] uppercase leading-[2.5em] font-bold">
+            <span class="lang-en">Ta. Sanand, Dist. Ahmedabad<br>Gujarat, India</span>
+            <span class="lang-gu hidden font-gujarati text-[11px] md:text-sm tracking-widest font-bold normal-case leading-loose">તા. સાણંદ, જી. અમદાવાદ<br>ગુજરાત, ભારત</span>
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center z-20 relative">
+            <button onclick="window.open('https://maps.google.com/?q=Godhavi,Sanand,Ahmedabad', '_blank')" class="hover-trigger magnetic-btn w-full sm:w-auto px-8 md:px-10 py-3 md:py-4 border border-[#d4af37]/40 text-[#d4af37] text-[8px] md:text-[9px] font-sans-clean font-bold tracking-[0.3em] uppercase hover:bg-[#d4af37] hover:text-black transition-all duration-500 flex items-center justify-center gap-3 bg-white/5">
+              <i class="ph-light ph-navigation-arrow text-base md:text-lg"></i> 
+              <span class="lang-en font-bold">Navigate</span><span class="lang-gu hidden font-gujarati text-[11px] md:text-[13px] font-bold">લોકેશન</span>
+            </button>
+            <button onclick="window.open('https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=Godhavi,%20Sanand,%20Ahmedabad,%20Gujarat', '_blank')" class="hover-trigger magnetic-btn w-full sm:w-auto px-8 md:px-10 py-3 md:py-4 border border-white/20 text-white text-[8px] md:text-[9px] font-sans-clean font-bold tracking-[0.3em] uppercase hover:bg-white hover:text-black transition-all duration-500 flex items-center justify-center gap-3">
+              <i class="ph-light ph-car-profile text-base md:text-lg"></i> <span class="font-bold">Uber</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: CINEMATIC GALLERY PARALLAX -->
+    <section id="gallery" class="py-24 md:py-40 bg-[#030303] overflow-hidden border-b border-white/5 relative">
+      <div class="px-6 md:px-12 mb-16 md:mb-20 text-center gsap-fade-up">
+        <p class="font-sans-clean text-[8px] md:text-[9px] font-bold tracking-[0.5em] uppercase text-[#d4af37] mb-4 md:mb-6">
+          <span class="lang-en">Visual Journey</span>
+          <span class="lang-gu hidden font-gujarati tracking-widest text-[10px] md:text-xs">અમારી યાત્રા</span>
+        </p>
+        <h2 class="font-editorial italic text-5xl md:text-8xl text-white tracking-wider font-light">
+          <span class="lang-en">Moments</span>
+          <span class="lang-gu hidden font-gujarati tracking-normal font-bold">સંસ્મરણો</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-8 px-3 md:px-12 max-w-7xl mx-auto h-[80vh] md:h-[150vh] relative">
+        <div class="flex flex-col gap-3 md:gap-8 gallery-col" data-speed="0.15">
+          <div class="p-1 md:p-2 bg-[#0a0a0a] border border-white/10 aspect-[3/4] hover-trigger">
+            <img src="https://i.pinimg.com/1200x/b1/d2/7b/b1d27bbe96cc8a1c05d91befc40613a7.jpg" class="gallery-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 cursor-none" alt="Gallery"/>
+          </div>
+          <div class="p-1 md:p-2 bg-[#0a0a0a] border border-white/10 aspect-square hover-trigger">
+            <img src="https://i.pinimg.com/736x/7b/40/4c/7b404c8d76c65a9103a995c42b05a430.jpg" class="gallery-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 cursor-none" alt="Gallery"/>
+          </div>
+        </div>
+        
+        <div class="flex flex-col gap-3 md:gap-8 mt-12 md:mt-32 gallery-col" data-speed="-0.1">
+          <div class="p-1 md:p-2 bg-[#0a0a0a] border border-white/10 aspect-square hover-trigger">
+            <img src="https://i.pinimg.com/736x/6c/88/52/6c88522786d5e7f265b79f767640461a.jpg" class="gallery-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 cursor-none" alt="Gallery"/>
+          </div>
+          <div class="p-1 md:p-2 bg-[#0a0a0a] border border-white/10 aspect-[3/4] hover-trigger">
+            <img src="https://i.pinimg.com/1200x/18/42/27/184227390ed0f9805db2083d1f0cd43d.jpg" class="gallery-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 cursor-none" alt="Gallery"/>
+          </div>
+        </div>
+
+        <div class="hidden md:flex flex-col gap-8 gallery-col" data-speed="0.08">
+          <div class="p-2 bg-[#0a0a0a] border border-white/10 aspect-[3/5] hover-trigger">
+            <img src="https://i.pinimg.com/736x/65/7b/b6/657bb63c0305106c4c6136acc7ebef60.jpg" class="gallery-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 cursor-none" alt="Gallery"/>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX & VIDEO MODALS -->
+    <div id="lightbox" class="fixed inset-0 z-[200] bg-black/95 hidden flex-col items-center justify-center backdrop-blur-xl transition-opacity opacity-0" style="cursor: pointer;">
+      <button id="close-lightbox" class="absolute top-6 right-6 md:top-8 md:right-8 text-white/50 text-3xl md:text-4xl hover:text-[#d4af37] transition-colors hover-trigger"><i class="ph-light ph-x"></i></button>
+      <img id="lightbox-img" src="" class="max-w-[90vw] max-h-[85vh] object-contain shadow-2xl border border-white/10 p-2 bg-[#0a0a0a]" />
+    </div>
+
+    <!-- RSVP & BLESSINGS WALL -->
+    <section class="py-24 md:py-32 px-4 md:px-12 bg-[#030303] relative border-b border-white/5" id="blessings-section">
+      <div class="max-w-5xl mx-auto relative z-10 flex flex-col md:flex-row gap-10 md:gap-16">
+        
+        <div class="w-full md:w-1/2 gsap-fade-up text-center md:text-left">
+          <p class="font-sans-clean text-[8px] md:text-[9px] font-bold tracking-[0.5em] uppercase text-[#d4af37] mb-4 md:mb-6">
+            <span class="lang-en">Guestbook</span>
+            <span class="lang-gu hidden font-gujarati tracking-widest text-[10px] md:text-xs">આશીર્વાદ / RSVP</span>
+          </p>
+          <h2 class="font-editorial italic text-4xl sm:text-5xl md:text-7xl text-white tracking-wide font-light leading-tight mb-6 md:mb-8">
+            <span class="lang-en">RSVP &<br class="hidden md:block">Blessings</span>
+            <span class="lang-gu hidden font-gujarati tracking-normal font-bold">આશીર્વાદ<br class="hidden md:block">આપો</span>
+          </h2>
+          <p class="font-sans-clean text-[11px] md:text-xs text-gray-400 font-bold leading-[2em] max-w-sm mx-auto md:mx-0 mb-6 md:mb-8">
+            <span class="lang-en">Please let us know if you will be joining us. Your presence and heartfelt blessings are our most cherished gifts.</span>
+            <span class="lang-gu hidden font-gujarati text-[13px] md:text-sm tracking-wide">તો આ રૂડા અવસરે શુભાશિષ પાઠવવા સહકુટુંબ પધારવા સ્નેહભર્યું આમંત્રણ પાઠવીએ છીએ.</span>
+          </p>
+        </div>
+
+        <div class="w-full md:w-1/2 gsap-fade-up">
+          <form id="blessing-form" class="flex flex-col gap-6 md:gap-8 glass-luxury p-6 md:p-8 border border-[#d4af37]/20 rounded-sm">
+            <div class="flex flex-col sm:flex-row gap-3 md:gap-4 mb-2">
+              <div class="rsvp-radio flex-1">
+                <input type="radio" name="rsvpStatus" id="rsvp-yes" value="Attending" checked>
+                <label for="rsvp-yes" class="hover-trigger block text-center border border-[#d4af37]/30 py-3 md:py-3 rounded-full text-[8px] md:text-[9px] font-sans-clean tracking-[0.2em] transition-all">
+                  <span class="lang-en font-bold">Joyfully Attending</span>
+                  <span class="lang-gu hidden font-gujarati font-bold text-[10px] md:text-xs tracking-widest">હા, અમે પધારીશું</span>
+                </label>
+              </div>
+              <div class="rsvp-radio flex-1">
+                <input type="radio" name="rsvpStatus" id="rsvp-no" value="Blessings Only">
+                <label for="rsvp-no" class="hover-trigger block text-center border border-[#d4af37]/30 py-3 md:py-3 rounded-full text-[8px] md:text-[9px] font-sans-clean tracking-[0.2em] transition-all">
+                  <span class="lang-en font-bold">Sending Blessings</span>
+                  <span class="lang-gu hidden font-gujarati font-bold text-[10px] md:text-xs tracking-widest">માત્ર આશીર્વાદ</span>
+                </label>
+              </div>
+            </div>
+
+            <input required type="text" id="blessing-name" placeholder="Your Name" class="input-luxury font-sans-clean text-[11px] md:text-sm tracking-widest lang-placeholder hover-trigger font-bold" />
+            <textarea required id="blessing-message" placeholder="Write your heartfelt wishes..." rows="2" class="input-luxury font-sans-clean text-[11px] md:text-sm tracking-widest resize-none lang-placeholder-msg hover-trigger font-bold"></textarea>
+            <button type="submit" id="blessing-submit-btn" class="hover-trigger magnetic-btn border border-[#d4af37]/40 text-[#d4af37] py-3 md:py-4 px-8 md:px-10 text-[8px] md:text-[9px] font-sans-clean font-bold tracking-[0.4em] uppercase hover:bg-[#d4af37] hover:text-black transition-all duration-500 w-full mt-2 md:mt-4 flex justify-center items-center gap-2 md:gap-3">
+              <span class="lang-en">Transmit</span>
+              <span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px]">મોકલો</span>
+              <i class="ph-light ph-paper-plane-tilt text-base md:text-lg"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+      
+      <div class="max-w-4xl mx-auto mt-16 md:mt-24">
+        <div id="blessings-list" class="columns-1 md:columns-2 gap-6 md:gap-8 space-y-6 md:space-y-8 max-h-[500px] md:max-h-[600px] overflow-y-auto hide-scrollbar gsap-fade-up">
+          <p class="text-center text-gray-600 font-sans-clean text-[9px] md:text-[10px] tracking-[0.3em] uppercase py-10 md:py-12 col-span-2 w-full font-bold">
+            <span class="lang-en">Awaiting the first RSVP...</span>
+            <span class="lang-gu hidden font-gujarati text-[11px] md:text-xs tracking-widest">પ્રથમ આશીર્વાદની રાહ...</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: TEXT SCRUB Reveal FOR FAMILY -->
+    <section id="contact" class="pt-24 md:pt-32 pb-40 md:pb-40 px-4 md:px-12 bg-[#000000] text-white relative">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="text-center mb-16 md:mb-24 gsap-fade-up">
+          <p class="font-sans-clean text-[8px] md:text-[9px] font-bold tracking-[0.5em] uppercase text-[#d4af37] mb-4 md:mb-6">
+            <span class="lang-en">Our Roots</span>
+            <span class="lang-gu hidden font-gujarati tracking-widest text-[10px] md:text-xs">પરિવાર</span>
+          </p>
+          <h2 class="font-editorial italic text-5xl md:text-8xl text-white tracking-wide font-light">
+            <span class="lang-en">The Families</span>
+            <span class="lang-gu hidden font-gujarati tracking-normal font-bold">પરિવાર પરિચય</span>
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 md:gap-16 lg:gap-32 mb-24 md:mb-32">
+          <!-- Vaghela Family -->
+          <div class="relative">
+            <div class="absolute -left-6 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#d4af37]/30 to-transparent hidden lg:block"></div>
+            
+            <h4 class="font-royal text-xl md:text-3xl mb-8 md:mb-12 text-[#d4af37] tracking-[0.3em] md:tracking-[0.4em] text-center md:text-left">
+              <span class="lang-en">Vaghela Parivar</span>
+              <span class="lang-gu hidden font-gujarati tracking-widest font-bold">વાઘેલા પરિવાર</span>
+            </h4>
+            
+            <div class="space-y-10 md:space-y-12 font-sans-clean text-xs sm:text-sm md:text-base font-light text-gray-300">
+              
+              <!-- Heavenly Blessings -->
+              <div class="scrub-text-container">
+                <p class="text-[8px] md:text-[9px] tracking-[0.4em] text-[#d4af37] uppercase mb-4 flex items-center justify-center md:justify-start gap-2 md:gap-3 border-b border-white/10 pb-2 font-bold">
+                  <i class="ph-light ph-hands-praying text-base md:text-lg"></i> 
+                  <span class="lang-en">Heavenly Blessings</span>
+                  <span class="lang-gu hidden font-gujarati text-[10px] md:text-xs tracking-widest">સ્વર્ગના દિવ્ય દ્વારેથી આશિષ</span>
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 md:gap-y-4 gap-x-6 text-[10px] md:text-xs text-gray-400 mt-4 md:mt-6 scrub-text text-center md:text-left">
+                  <p class="col-span-1 sm:col-span-2 border-b md:border-b-0 md:border-l border-[#d4af37] pb-2 md:pb-0 md:pl-4 mb-2 py-1">
+                    <span class="lang-en font-editorial italic text-lg md:text-xl">Late Shri Vaghela Arjunsinh Kanjibha</span>
+                    <span class="lang-gu hidden font-gujarati tracking-wide text-[13px] sm:text-[14px] md:text-base font-bold">સ્વ. શ્રી વાઘેલા અર્જુનસિંહ કાનજીભા</span>
+                  </p>
+                  <p><span class="lang-en">Late Shri Vaghela Govubha Kanjibha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">સ્વ. શ્રી વાઘેલા ગોવુભા કાનજીભા</span></p>
+                  <p><span class="lang-en">Late Shri Vaghela Jambha Kanjibha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">સ્વ. શ્રી વાઘેલા જામભા કાનજીભા</span></p>
+                  <p><span class="lang-en">Late Shri Vaghela Ranajitsinh Arjunsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">સ્વ. શ્રી વાઘેલા રણજીતસિંહ અર્જુનસિંહ</span></p>
+                  <p><span class="lang-en">Late Shri Jhala Chhatrapalsinh Bharatsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">સ્વ. શ્રી ઝાલા છત્રપાલસિંહ ભરતસિંહ (જમાઈશ્રી)</span></p>
+                  <p><span class="lang-en">Late Shri Vaghela Rameshsinh Arjunsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">સ્વ. શ્રી વાઘેલા રમેશસિંહ અર્જુનસિંહ</span></p>
+                  <p><span class="lang-en">Late Shri Vaghela Ghanashyamsinh Rameshsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">સ્વ. શ્રી વાઘેલા ઘનશ્યામસિંહ રમેશસિંહ</span></p>
+                  <p><span class="lang-en">Late Shri Vaghela Virendrasinh Mahendrasinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">સ્વ. શ્રી વાઘેલા વિરેન્દ્રસિંહ મહેન્દ્રસિંહ</span></p>
+                  <p><span class="lang-en">Late Shri Vaghela Tejendrasinh Sukhdevsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">સ્વ. શ્રી વાઘેલા તેજેન્દ્રસિંહ સુખદેવસિંહ</span></p>
+                </div>
+              </div>
+
+              <!-- Loving Family -->
+              <div class="scrub-text-container">
+                <p class="text-[8px] md:text-[9px] tracking-[0.4em] text-gray-500 uppercase mb-4 flex items-center justify-center md:justify-start gap-2 md:gap-3 border-b border-white/10 pb-2 font-bold">
+                  <span class="lang-en">Loving Family</span>
+                  <span class="lang-gu hidden font-gujarati text-[10px] md:text-xs tracking-widest">સ્નેહાધીન</span>
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 md:gap-y-4 gap-x-6 text-[10px] sm:text-[11px] md:text-xs text-gray-400 pt-2 scrub-text text-center md:text-left">
+                  <p><span class="lang-en">Vaghela Dashrathsinh Arjunsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા દશરથસિંહ અર્જુનસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Mahendrasinh Jambha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા મહેન્દ્રસિંહ જામભા</span></p>
+                  <p><span class="lang-en">Vaghela Sukhdevsinh Govubha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા સુખદેવસિંહ ગોવુભા</span></p>
+                  <p><span class="lang-en">Vaghela Jabbarsinh Govubha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા જબ્બરસિંહ ગોવુભા</span></p>
+                  <p><span class="lang-en">Vaghela Ashoksinh Jambha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા અશોકસિંહ જામભા</span></p>
+                  <p><span class="lang-en">Vaghela Gajendrasinh Govubha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા ગજેન્દ્રસિંહ ગોવુભા</span></p>
+                  <p><span class="lang-en">Vaghela Bhimsinh Himmatsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા ભીમસિંહ હિંમતસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Dhirubha Himmatsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા ધીરુભા હિંમતસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Balwantsinh Navalsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા બળવંતસિંહ નવલસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Jitendrasinh Gambhirsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા જીતેન્દ્રસિંહ ગંભીરસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Vishnusinh Umedsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા વિષ્ણુસિંહ ઉમેદસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Kalpeshsinh Dilipsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">વાઘેલા કલ્પેશસિંહ દિલીપસિંહ</span></p>
+                </div>
+              </div>
+
+              <!-- Darshanabhilashi -->
+              <div class="scrub-text-container">
+                <p class="text-[8px] md:text-[9px] tracking-[0.4em] text-gray-500 uppercase mb-4 flex items-center justify-center md:justify-start gap-2 md:gap-3 border-b border-white/10 pb-2 font-bold">
+                  <span class="lang-en">Well Wishers</span>
+                  <span class="lang-gu hidden font-gujarati text-[10px] md:text-xs tracking-widest">દર્શનાભિલાષી</span>
+                </p>
+                <div class="flex flex-col gap-2 md:gap-3 mb-4 md:mb-6 font-editorial italic text-gray-200 text-base sm:text-lg md:text-xl pt-2 scrub-text text-center md:text-left">
+                  <p><span class="lang-en">Vaghela Bhagirathsinh Dashrathsinh</span><span class="lang-gu hidden font-gujarati text-[14px] sm:text-[16px] md:text-[17px] font-bold font-sans-clean not-italic">વાઘેલા ભગીરથસિંહ દશરથસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Jayendrasinh Dashrathsinh</span><span class="lang-gu hidden font-gujarati text-[14px] sm:text-[16px] md:text-[17px] font-bold font-sans-clean not-italic">વાઘેલા જયેન્દ્રસિંહ દશરથસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Kirpalsinh Jayendrasinh</span><span class="lang-gu hidden font-gujarati text-[14px] sm:text-[16px] md:text-[17px] font-bold font-sans-clean not-italic">વાઘેલા કિરપાલસિંહ જયેન્દ્રસિંહ</span></p>
+                </div>
+                <!-- ALL WITH VAGHELA PREFIX -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-2 md:gap-y-3 gap-x-4 text-[10px] md:text-xs text-gray-500 scrub-text text-center md:text-left">
+                  <p><span class="lang-en">Vaghela Mukeshsinh Rameshisinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા મુકેશસિંહ રમેશસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Merubha Ranajitsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા મેરુભા રણજીતસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Digubha Mahendrasinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા દિગુભા મહેન્દ્રસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Shaktisinh Ranajitsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા શક્તિસિંહ રણજીતસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Pradipsinh Ashoksinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા પ્રદિપસિંહ અશોકસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Vijaysinh Ashoksinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા વિજયસિંહ અશોકસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Meghrajsinh Sukhdevsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા મેઘરાજસિંહ સુખદેવસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Mayursinh Jabbarsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા મયુરસિંહ જબ્બરરસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Hardipsinh Gajendrasinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા હરદીપસિંહ ગજેન્દ્રસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Mahavirsinh Jabbarsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા મહાવીરસિંહ જબ્બરસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Karansinh Gajendrasinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા કરણસિંહ ગજેન્દ્રસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Krushnasinh Gajendrasinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા કૃષ્ણસિંહ ગજેન્દ્રસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Yuvarajsinh Virendrasinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા યુવરાજસિંહ વિરેન્દ્રસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Jayvirsinh Merubha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા જયવીરસિંહ મેરુભા</span></p>
+                  <p><span class="lang-en">Vaghela Jayrajsinh Shaktisinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા જયરાજસિંહ શક્તિસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Rudrajsinh Digubha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા રૂદ્રરાજસિંહ દિગુભા</span></p>
+                  <p><span class="lang-en">Vaghela Smitrajsinh Pradipsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા સ્મિતરાજસિંહ પ્રદિપસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Divyarajsinh Virendrasinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા દિવ્યરાજસિંહ વિરેન્દ્રસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Vrajrajsinh Vijaysinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા વ્રજરાજસિંહ વિજયસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Rishirajsinh Digubha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા રિષિરાજસિંહ દિગુભા</span></p>
+                  <p><span class="lang-en">Vaghela Hansrajsinh Mukeshsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા હંસરાજસિંહ મુકેશસિંહ</span></p>
+                  <p><span class="lang-en">Vaghela Karmarajsinh Pradipsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[13px] font-bold">વાઘેલા કર્મરાજસિંહ પ્રદિપસિંહ</span></p>
+                </div>
+                <div class="mt-6 md:mt-8 pt-4 border-t border-white/10 font-editorial italic text-white text-base md:text-lg scrub-text text-center md:text-left">
+                   <p><span class="lang-en">Vaghela Yakshikaba Bhagirathsinh</span>
+                   <span class="lang-gu hidden font-gujarati text-[14px] md:text-[16px] font-bold font-sans-clean not-italic">વાઘેલા યક્ષિકાબા ભગીરથસિંહ</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jadeja / Maternal Side -->
+          <div class="relative lg:mt-32">
+            
+            <h4 class="font-royal text-xl md:text-3xl mb-8 md:mb-12 text-[#d4af37] tracking-[0.3em] md:tracking-[0.4em] text-center md:text-left">
+              <span class="lang-en">Jadeja & Mosal</span>
+              <span class="lang-gu hidden font-gujarati tracking-widest font-bold">જાડેજા અને મોસાળ</span>
+            </h4>
+            
+            <div class="space-y-10 md:space-y-12 font-sans-clean text-sm md:text-base font-light text-gray-300">
+              <!-- Mosal Paksh -->
+              <div class="scrub-text-container">
+                <p class="text-[8px] md:text-[9px] tracking-[0.4em] text-gray-500 uppercase mb-4 flex items-center justify-center md:justify-start gap-2 md:gap-3 border-b border-white/10 pb-2 font-bold">
+                  <span class="lang-en">Maternal Side (Raol Family)</span>
+                  <span class="lang-gu hidden font-gujarati text-[10px] md:text-xs tracking-widest">મોસાળ પક્ષ (રાઓલ પરિવાર)</span>
+                </p>
+                <div class="mt-4 md:mt-6 mb-4 md:mb-6 scrub-text text-center md:text-left">
+                  <p class="text-[7px] md:text-[8px] uppercase tracking-[0.4em] text-gray-500 mb-2 font-bold">
+                    <span class="lang-en">In Loving Memory</span>
+                    <span class="lang-gu hidden font-gujarati text-[9px] md:text-[10px] tracking-widest">સ્મૃતિમાં</span>
+                  </p>
+                  <p class="font-editorial italic text-white text-lg md:text-xl border-b md:border-b-0 md:border-l border-[#d4af37] pb-2 md:pb-0 md:pl-4 py-1">
+                    <span class="lang-en">Late Shri Raol Digvijaysinh Ramdevsinh</span>
+                    <span class="lang-gu hidden font-gujarati text-[14px] md:text-[16px] font-bold tracking-wide font-sans-clean not-italic">સ્વ. શ્રી રાઓલ દિગ્વિજયસિંહ રામદેવસિંહ</span>
+                  </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 md:gap-y-4 gap-x-6 text-[10px] md:text-xs text-gray-400 scrub-text text-center md:text-left">
+                  <p><span class="lang-en">Raol Jagatsinh Harubha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">રાઓલ જગતસિંહ હરુભા</span></p>
+                  <p><span class="lang-en">Raol Ashkoksinh Govubha</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">રાઓલ અશોકસિંહ ગોવુભા</span></p>
+                  <p><span class="lang-en">Raol Vijaysinh Ramdevsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">રાઓલ વિજયસિંહ રામદેવસિંહ</span></p>
+                  <p><span class="lang-en">Raol Yuvarajsinh Digvijaysinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">રાઓલ યુવરાજસિંહ દિગ્વિજયસિંહ</span></p>
+                </div>
+              </div>
+
+              <!-- Esteemed Guests -->
+              <div class="scrub-text-container">
+                <p class="text-[8px] md:text-[9px] tracking-[0.4em] text-gray-500 uppercase mb-4 flex items-center justify-center md:justify-start gap-2 md:gap-3 border-b border-white/10 pb-2 font-bold">
+                  <span class="lang-en">Esteemed Guests</span>
+                  <span class="lang-gu hidden font-gujarati text-[10px] md:text-xs text-gray-400 tracking-widest">મોંઘેરા મહેમાન</span>
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 md:gap-y-4 gap-x-6 text-[10px] md:text-xs text-gray-400 pt-2 scrub-text text-center md:text-left">
+                  <p><span class="lang-en">Jhala Manoharsinh Gajubha (Jamai)</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">ઝાલા મનોહરસિંહ ગજુભા (જમાઈશ્રી)</span></p>
+                  <p><span class="lang-en">Jadeja Siddhrajshinh Kayanubha (Jamai)</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">જાડેજા સિદ્ધરાજસિંહ કયાણુભા (જમાઈશ્રી)</span></p>
+                  <p><span class="lang-en">Jhala Kishorsinh Ranajitsinh (Jamai)</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">ઝાલા કિશોરસિંહ રણજીતસિંહ (જમાઈશ્રી)</span></p>
+                  <p><span class="lang-en">Jhala Jashpalsinh Chhatrapalsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">ઝાલા જશપાલસિંહ છત્રપાલસિંહ (ભાણુભા)</span></p>
+                  <p><span class="lang-en">Jhala Bhavanisinh Dharmendrasinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">ઝાલા ભવાનીસિંહ ધર્મેન્દ્રસિંહ (ભાણુભા)</span></p>
+                  <p><span class="lang-en">Jhala Parikshitsinh Chhatrapalsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">ઝાલા પરીક્ષીતસિંહ છત્રપાલસિંહ (ભાણુભા)</span></p>
+                  <p><span class="lang-en">Jhala Divyarajsinh Manoharsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">ઝાલા દિવ્યરાજસિંહ મનોહરસિંહ (ભાણુભા)</span></p>
+                  <p><span class="lang-en">Jhala Dharmarajsinh Manoharsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">ઝાલા ધર્મરાજસિંહ મનોહરસિંહ (ભાણુભા)</span></p>
+                  <p><span class="lang-en">Jhala Bhagatsinh Gambhirsinh</span><span class="lang-gu hidden font-gujarati text-[12px] md:text-[14px] font-bold">ઝાલા ભગતસિંહ ગંભીરસિંહ (ભાણુભા)</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note & Footer -->
+        <div class="border-t border-white/10 pt-16 md:pt-20 text-center flex flex-col items-center">
+          <div class="inline-flex items-center gap-3 md:gap-4 text-gray-500 mb-12 md:mb-16 border border-white/5 px-4 md:px-6 py-2 md:py-3 rounded-sm">
+            <span class="lang-en font-sans-clean text-[7px] md:text-[9px] font-bold tracking-[0.4em] uppercase text-center">Note: Custom of 'Ghor' is respectfully not observed</span>
+            <span class="lang-gu hidden font-gujarati text-[11px] md:text-[13px] tracking-widest font-bold text-center">નોંધ : ઘોર પ્રથા બંધ છે.</span>
+          </div>
+
+          <h1 class="font-editorial italic text-5xl sm:text-6xl md:text-9xl text-white opacity-20 tracking-wider mix-blend-overlay pointer-events-none mb-4 md:mb-6 font-light">
+            <span class="lang-en">Thank You</span>
+            <span class="lang-gu hidden font-gujarati tracking-normal">આભાર</span>
+          </h1>
+          <p class="font-sans-clean text-[7px] md:text-[8px] md:text-[9px] tracking-[0.4em] md:tracking-[0.5em] uppercase text-gray-600 font-bold flex items-center justify-center gap-2 md:gap-4 flex-wrap">
+            <span class="w-4 md:w-8 h-px bg-gray-800"></span>
+            <span>
+              <span class="lang-en">Designed by</span><span class="lang-gu hidden font-gujarati text-[10px] md:text-[11px] tracking-widest mr-1 md:mr-2">ડિઝાઇન:</span> <span class="text-white tracking-widest">Nyota</span>
+            </span>
+            <span class="w-4 md:w-8 h-px bg-gray-800"></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOBILE STICKY QUICK ACTION BAR (Luxury Minimalist) -->
+    <!-- Removed fixed positioning on small devices to avoid overlap, replaced with safe padding -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-[150] bg-[#030303]/95 backdrop-blur-xl border-t border-white/10 px-4 py-3 flex justify-between items-center pb-6">
+       <button onclick="document.getElementById('couple').scrollIntoView({behavior: 'smooth'})" class="flex flex-col items-center gap-1.5 text-gray-500 hover:text-[#d4af37] transition-colors">
+         <i class="ph-light ph-heart text-lg"></i>
+         <span class="font-sans-clean text-[6px] font-bold uppercase tracking-[0.2em] lang-en">Couple</span>
+         <span class="font-gujarati text-[8px] font-bold uppercase tracking-widest lang-gu hidden">દંપતી</span>
+       </button>
+       <button onclick="document.getElementById('schedule').scrollIntoView({behavior: 'smooth'})" class="flex flex-col items-center gap-1.5 text-gray-500 hover:text-[#d4af37] transition-colors">
+         <i class="ph-light ph-calendar text-lg"></i>
+         <span class="font-sans-clean text-[6px] font-bold uppercase tracking-[0.2em] lang-en">Events</span>
+         <span class="font-gujarati text-[8px] font-bold uppercase tracking-widest lang-gu hidden">પ્રસંગો</span>
+       </button>
+       <button onclick="document.getElementById('venue').scrollIntoView({behavior: 'smooth'})" class="flex flex-col items-center gap-1 text-[#030303] bg-gradient-to-tr from-[#BF953F] to-[#FCF6BA] w-10 h-10 rounded-full -mt-6 flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.2)] border border-[#030303]">
+         <i class="ph-light ph-navigation-arrow text-xl"></i>
+       </button>
+       <button onclick="document.getElementById('gallery').scrollIntoView({behavior: 'smooth'})" class="flex flex-col items-center gap-1.5 text-gray-500 hover:text-[#d4af37] transition-colors">
+         <i class="ph-light ph-image text-lg"></i>
+         <span class="font-sans-clean text-[6px] font-bold uppercase tracking-[0.2em] lang-en">Gallery</span>
+         <span class="font-gujarati text-[8px] font-bold uppercase tracking-widest lang-gu hidden">ગેલેરી</span>
+       </button>
+       <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="flex flex-col items-center gap-1.5 text-gray-500 hover:text-[#d4af37] transition-colors">
+         <i class="ph-light ph-users text-lg"></i>
+         <span class="font-sans-clean text-[6px] font-bold uppercase tracking-[0.2em] lang-en">Family</span>
+         <span class="font-gujarati text-[8px] font-bold uppercase tracking-widest lang-gu hidden">પરિવાર</span>
+       </button>
+    </div>
+  </div>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Core Logic & Animations -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =====================================
+       CUSTOM LUXURY CURSOR
+       ===================================== */
+    const cursorDot = document.getElementById('cursor-dot');
+    const cursorRing = document.getElementById('cursor-ring');
+    let mouseX = window.innerWidth / 2; let mouseY = window.innerHeight / 2;
+    let ringX = mouseX; let ringY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      if(cursorDot) cursorDot.style.transform = `translate(calc(${mouseX}px - 50%), calc(${mouseY}px - 50%))`;
+    });
+
+    function renderCursor() {
+      ringX += (mouseX - ringX) * 0.15; ringY += (mouseY - ringY) * 0.15;
+      if(cursorRing) cursorRing.style.transform = `translate(calc(${ringX}px - 50%), calc(${ringY}px - 50%))`;
+      requestAnimationFrame(renderCursor);
+    }
+    requestAnimationFrame(renderCursor);
+
+    document.querySelectorAll('.hover-trigger, a, button, input, textarea, label').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        if(!cursorRing) return;
+        cursorRing.style.width = '50px'; cursorRing.style.height = '50px';
+        cursorRing.style.borderColor = 'rgba(255,255,255,0.8)'; cursorRing.style.backgroundColor = 'rgba(255,255,255,0.1)';
+      });
+      el.addEventListener('mouseleave', () => {
+        if(!cursorRing) return;
+        cursorRing.style.width = '32px'; cursorRing.style.height = '32px';
+        cursorRing.style.borderColor = 'rgba(212, 175, 55, 0.5)'; cursorRing.style.backgroundColor = 'transparent';
+      });
+    });
+
+    /* =====================================
+       SPLASH SCREEN & LOADING LOGIC
+       ===================================== */
+    const splashItems = document.querySelectorAll('.splash-item');
+    const progressBar = document.getElementById('loader-progress');
+    const btnOpen = document.getElementById('btn-open-invitation');
+    
+    setTimeout(() => {
+      gsap.to(splashItems, { y: 0, opacity: 1, duration: 1.5, stagger: 0.2, ease: "expo.out" });
+      if(progressBar) {
+        gsap.to(progressBar, {
+          width: "100%", duration: 2.5, ease: "power2.inOut",
+          onComplete: () => { if(btnOpen) btnOpen.classList.remove('pointer-events-none'); }
+        });
+      }
+    }, 500);
+
+    /* =====================================
+       ADVANCED SCROLLYTELLING GSAP LOGIC
+       ===================================== */
+    const lenis = new Lenis({
+      duration: 1.8, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
+      direction: 'vertical', smooth: true,
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0, 0);
+    gsap.registerPlugin(ScrollTrigger);
+
+    function initGSAPAnimations() {
+      ScrollTrigger.refresh();
+
+      // Ensure smooth mobile playback
+      const isMobile = window.innerWidth < 768;
+
+      // SCENE 1: HERO SCROLL SPLIT
+      if(document.getElementById("hero-pin")) {
+        const heroTl = gsap.timeline({
+          scrollTrigger: { trigger: "#hero-pin", start: "top top", end: "+=150%", scrub: true, pin: true }
+        });
+        heroTl.to("#hero-name-1", { yPercent: -150, opacity: 0, duration: 1 }, 0)
+              .to("#hero-name-2", { yPercent: 150, opacity: 0, duration: 1 }, 0)
+              .to("#hero-top-text", { yPercent: -100, opacity: 0, duration: 0.5 }, 0)
+              .to("#hero-bottom-text", { yPercent: 100, opacity: 0, duration: 0.5 }, 0)
+              .to("#hero-scroll-indicator", { opacity: 0, duration: 0.3 }, 0)
+              .to("#hero-bg-zoom", { scale: 1.5, duration: 1.5 }, 0)
+              .to("#hero-bg-fade", { opacity: 1, duration: 1 }, 0.5);
+      }
+
+      // SCENE 2: COUPLE DIVE IN
+      gsap.utils.toArray('.gsap-fade-up').forEach(el => {
+        gsap.fromTo(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.5, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%" } });
+      });
+
+      // SCENE 3: VERTICAL TIMELINE DRAW
+      if(document.getElementById("timeline-progress-line")) {
+        gsap.to("#timeline-progress-line", {
+          height: "100%", ease: "none",
+          scrollTrigger: { trigger: "#timeline-container", start: "top center", end: "bottom center", scrub: true }
+        });
+      }
+
+      gsap.utils.toArray('.timeline-row').forEach(row => {
+        let dot = row.querySelector('.timeline-dot');
+        let left = row.querySelector('.timeline-content-left');
+        let right = row.querySelector('.timeline-content-right');
+        
+        let tl = gsap.timeline({
+          scrollTrigger: { trigger: row, start: "top 75%", toggleActions: "play none none reverse" }
+        });
+        tl.to(dot, { backgroundColor: "#d4af37", borderColor: "#030303", scale: 1.5, duration: 0.4, ease: "back.out(2)" }, 0)
+          .to([left, right], { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.1 }, 0.1);
+      });
+
+      // SCENE 4: VENUE ZOOM IN
+      if(document.getElementById("venue-map-img")) {
+        gsap.to("#venue-map-img", { scale: 1.5, ease: "none", scrollTrigger: { trigger: "#venue", start: "top bottom", end: "bottom top", scrub: true } });
+      }
+
+      // SCENE 5: GALLERY MASONRY (Scale speed down for mobile to prevent white gaps)
+      gsap.utils.toArray('.gallery-col').forEach(col => {
+        const baseSpeed = parseFloat(col.getAttribute('data-speed'));
+        const speed = isMobile ? baseSpeed * 0.4 : baseSpeed; 
+        gsap.to(col, { y: () => window.innerHeight * speed, ease: "none", scrollTrigger: { trigger: "#gallery", start: "top bottom", end: "bottom top", scrub: true } });
+      });
+
+      // SCENE 6: TEXT SCRUB REVEAL
+      gsap.utils.toArray('.scrub-text-container').forEach(container => {
+        const lines = container.querySelectorAll('.scrub-text p');
+        gsap.to(lines, {
+          opacity: 1, color: "#fff", textShadow: "0 0 10px rgba(212,175,55,0.2)", stagger: 0.1,
+          scrollTrigger: { trigger: container, start: "top 75%", end: "bottom 40%", scrub: true }
+        });
+      });
+
+      // General utility animations
+      gsap.utils.toArray('.clip-reveal').forEach(text => {
+        gsap.fromTo(text, { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)", y: 20 }, { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", y: 0, duration: 1.5, ease: "expo.out", scrollTrigger: { trigger: text, start: "top 85%" } });
+      });
+
+      gsap.utils.toArray('.img-reveal-container').forEach(container => {
+        let img = container.querySelector('.img-parallax');
+        gsap.to(container, { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", duration: 1.5, ease: "expo.out", scrollTrigger: { trigger: container, start: "top 85%" } });
+        if(img) { gsap.to(img, { yPercent: isMobile ? -5 : -15, ease: "none", scrollTrigger: { trigger: container, start: "top bottom", end: "bottom top", scrub: true } }); }
+      });
+      
+      const magnets = document.querySelectorAll('.magnetic-btn');
+      if(!isMobile) {
+        magnets.forEach(btn => {
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect(); const x = e.clientX - rect.left - rect.width / 2; const y = e.clientY - rect.top - rect.height / 2;
+            gsap.to(btn, { x: x * 0.2, y: y * 0.2, duration: 0.6, ease: "power2.out" });
+          });
+          btn.addEventListener('mouseleave', () => { gsap.to(btn, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.3)" }); });
+        });
+      }
+
+      // Live Status Sim
+      const liveStatusText = document.getElementById("live-status-text");
+      const liveStatuses = [
+        '<span class="lang-en">Awaiting Arrival</span><span class="lang-gu hidden font-gujarati font-bold">આગમનની રાહ</span>',
+        '<span class="lang-en">Weather: 28°C Clear</span><span class="lang-gu hidden font-gujarati font-bold">હવામાન: 28°C સાફ</span>', 
+        '<span class="lang-en">Valet Open</span><span class="lang-gu hidden font-gujarati font-bold">પાર્કિંગ ચાલુ છે</span>'
+      ];
+      let statusIndex = 0;
+      setInterval(() => {
+        if(liveStatusText) {
+          gsap.to(liveStatusText, { opacity: 0, y: -5, duration: 0.4, onComplete: () => {
+            statusIndex = (statusIndex + 1) % liveStatuses.length; liveStatusText.innerHTML = liveStatuses[statusIndex]; updateLanguageDisplay(); gsap.to(liveStatusText, { opacity: 1, y: 0, duration: 0.4 });
+          }});
+        }
+      }, 5000);
+
+      const parkingPerc = document.getElementById("parking-perc"); let currentPerc = 65;
+      setInterval(() => { if(currentPerc < 98 && parkingPerc) { currentPerc += Math.floor(Math.random() * 3); if(currentPerc > 98) currentPerc = 98; parkingPerc.innerHTML = currentPerc; } }, 8000);
+    }
+
+    /* =====================================
+       APP LOGIC & EVENT LISTENERS
+       ===================================== */
+    const splashScreen = document.getElementById('splash-screen');
+    const mainApp = document.getElementById('main-app');
+    const bgMusic = document.getElementById('bg-music');
+    const btnToggleAudio = document.getElementById('btn-toggle-audio');
+    const audioIconMute = document.getElementById('audio-icon-mute');
+    let isPlaying = false;
+
+    if(btnOpen) {
+      btnOpen.addEventListener('click', () => {
+        gsap.to(splashScreen, {
+          yPercent: -100, duration: 1.5, ease: "expo.inOut",
+          onComplete: () => {
+            splashScreen.style.display = 'none';
+            mainApp.classList.remove('hidden');
+            mainApp.style.opacity = '1';
+            
+            // Initial Hero Animation entrance
+            gsap.to(".hero-anim", { y: 0, opacity: 1, duration: 1.5, stagger: 0.2, ease: "expo.out" });
+            gsap.to("#hero-name-1", { y: 0, opacity: 1, duration: 2, ease: "expo.out" });
+            gsap.to("#hero-name-2", { y: 0, opacity: 1, duration: 2, delay: 0.2, ease: "expo.out" });
+            
+            initGSAPAnimations();
+            if(bgMusic) bgMusic.play().then(() => { isPlaying = true; updateAudioIcon(); }).catch(e => console.log("Audio autoplay blocked", e));
+          }
+        });
+      });
+    }
+
+    function updateAudioIcon() {
+      if(!audioIconMute) return;
+      if (isPlaying) { audioIconMute.className = 'ph-light ph-speaker-high text-xl md:text-2xl text-white'; }
+      else { audioIconMute.className = 'ph-light ph-speaker-slash text-xl md:text-2xl text-[#d4af37]'; }
+    }
+
+    if (btnToggleAudio) {
+      btnToggleAudio.addEventListener('click', () => {
+        if(!bgMusic) return;
+        if (isPlaying) { bgMusic.pause(); } else { bgMusic.play(); }
+        isPlaying = !isPlaying;
+        updateAudioIcon();
+      });
+    }
+
+    const btnToggleLang = document.getElementById('btn-toggle-lang');
+    const langLabel = document.getElementById('lang-label');
+    const placeholdersName = document.querySelectorAll('.lang-placeholder');
+    const placeholdersMsg = document.querySelectorAll('.lang-placeholder-msg');
+    let isGujarati = false;
+
+    function updateLanguageDisplay() {
+      const enElements = document.querySelectorAll('.lang-en');
+      const guElements = document.querySelectorAll('.lang-gu');
+      if(!langLabel) return;
+      if (isGujarati) {
+        enElements.forEach(el => el.classList.add('hidden'));
+        guElements.forEach(el => el.classList.remove('hidden'));
+        langLabel.innerHTML = '<span class="font-sans-clean font-bold tracking-widest">EN</span>';
+        placeholdersName.forEach(el => el.placeholder = "તમારું નામ");
+        placeholdersMsg.forEach(el => el.placeholder = "આશીર્વાદ લખો...");
+      } else {
+        enElements.forEach(el => el.classList.remove('hidden'));
+        guElements.forEach(el => el.classList.add('hidden'));
+        langLabel.innerHTML = '<span class="font-gujarati text-sm font-bold">ગુજ</span>';
+        placeholdersName.forEach(el => el.placeholder = "Your Name");
+        placeholdersMsg.forEach(el => el.placeholder = "Write your heartfelt wishes...");
+      }
+    }
+
+    if (btnToggleLang) {
+      btnToggleLang.addEventListener('click', () => {
+        isGujarati = !isGujarati; updateLanguageDisplay();
+        setTimeout(() => ScrollTrigger.refresh(), 200);
+      });
+    }
+
+    window.downloadWeddingCalendar = function() {
+      const events = [
+        { start: '20260307T040000Z', end: '20260307T050000Z', title: 'Vel Prasthan', summary: 'Vel Prasthan', location: 'Godhavi Village, Ahmedabad' },
+        { start: '20260308T022500Z', end: '20260308T050000Z', title: 'Rituals', summary: 'Pre-wedding rituals', location: 'Godhavi Village, Ahmedabad' },
+        { start: '20260308T153000Z', end: '20260308T183000Z', title: 'Raas Garba', summary: 'Raas Garba', location: 'Godhavi Village, Ahmedabad' },
+        { start: '20260309T130000Z', end: '20260309T160000Z', title: 'Wedding Ceremony', summary: 'Hast Melap', location: 'Godhavi Village, Ahmedabad' }
+      ];
+      let icsContent = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Nyota//Wedding Invite//EN\n";
+      events.forEach(e => { icsContent += "BEGIN:VEVENT\n"; icsContent += `DTSTART:${e.start}\nDTEND:${e.end}\nSUMMARY:${e.summary}\nLOCATION:${e.location}\n`; icsContent += "END:VEVENT\n"; });
+      icsContent += "END:VCALENDAR";
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a'); link.href = window.URL.createObjectURL(blob); link.setAttribute('download', 'Wedding_Events.ics');
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    };
+
+    const btnPlayTeaser = document.getElementById('btn-play-teaser');
+    const videoModal = document.getElementById('video-modal');
+    const closeVideo = document.getElementById('close-video');
+    const teaserVideo = document.getElementById('teaser-video');
+
+    if (btnPlayTeaser && videoModal && teaserVideo) {
+      btnPlayTeaser.addEventListener('click', () => {
+        if (isPlaying && bgMusic) { bgMusic.pause(); isPlaying = false; updateAudioIcon(); }
+        videoModal.classList.remove('hidden', 'opacity-0'); videoModal.classList.add('flex');
+        setTimeout(() => videoModal.classList.remove('opacity-0'), 10);
+        teaserVideo.play().catch(e => console.log("Autoplay prevented:", e));
+      });
+    }
+
+    if (closeVideo && videoModal && teaserVideo) {
+      closeVideo.addEventListener('click', () => {
+        videoModal.classList.add('opacity-0'); teaserVideo.pause(); teaserVideo.currentTime = 0;
+        setTimeout(() => { videoModal.classList.add('hidden'); videoModal.classList.remove('flex'); }, 500);
+      });
+    }
+
+    const galleryImages = document.querySelectorAll('.gallery-img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeLightbox = document.getElementById('close-lightbox');
+
+    if (galleryImages && lightbox && lightboxImg) {
+      galleryImages.forEach(img => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.src; lightbox.classList.remove('hidden', 'opacity-0'); lightbox.classList.add('flex');
+          setTimeout(() => lightbox.classList.remove('opacity-0'), 10);
+        });
+      });
+    }
+
+    if (closeLightbox && lightbox) {
+      closeLightbox.addEventListener('click', () => {
+        lightbox.classList.add('opacity-0'); setTimeout(() => { lightbox.classList.add('hidden'); lightbox.classList.remove('flex'); }, 500);
+      });
+    }
+
+    // Firebase (Updated for RSVP Toggle)
+    const firebaseConfigStr = (typeof __firebase_config !== 'undefined' && __firebase_config) ? __firebase_config : '{}';
+    let firebaseConfig = {};
+    try { firebaseConfig = JSON.parse(firebaseConfigStr); } catch (e) { console.error("Config Error:", e); }
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'cinematic-wedding-app';
+    let currentUser = null;
+    
+    const initAuth = async () => {
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) { await signInWithCustomToken(auth, __initial_auth_token); } 
+        else { await signInAnonymously(auth); }
+      } catch (err) { console.error("Auth error:", err); }
+    };
+    initAuth();
+    onAuthStateChanged(auth, (user) => { currentUser = user; if (user) { loadBlessings(); } });
+
+    const blessForm = document.getElementById('blessing-form');
+    const blessBtn = document.getElementById('blessing-submit-btn');
+    const blessList = document.getElementById('blessings-list');
+
+    if (blessForm) {
+      blessForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+        const nameInput = document.getElementById('blessing-name');
+        const msgInput = document.getElementById('blessing-message');
+        const rsvpNode = document.querySelector('input[name="rsvpStatus"]:checked');
+        const rsvpChoice = rsvpNode ? rsvpNode.value : "Attending";
+        if(!nameInput || !msgInput || !nameInput.value || !msgInput.value) return;
+        
+        if(blessBtn) { blessBtn.innerHTML = 'Transmitting...'; blessBtn.disabled = true; }
+        try {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'blessings'), {
+            name: nameInput.value, message: msgInput.value, rsvp: rsvpChoice, userId: currentUser.uid, timestamp: Date.now()
+          });
+          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 }, colors: ['#d4af37', '#ffffff'] });
+          nameInput.value = ''; msgInput.value = '';
+          if(blessBtn) {
+            blessBtn.innerHTML = '<span class="font-bold">Success</span> <i class="ph-light ph-check text-lg"></i>';
+            setTimeout(() => {
+              blessBtn.innerHTML = isGujarati ? '<span class="lang-gu font-gujarati text-[13px] font-bold">મોકલો</span> <i class="ph-light ph-paper-plane-tilt text-lg"></i>' : '<span class="lang-en font-bold">Transmit</span> <i class="ph-light ph-paper-plane-tilt text-lg"></i>';
+              blessBtn.disabled = false;
+            }, 3000);
+          }
+        } catch (err) { console.error("Error:", err); if(blessBtn) { blessBtn.innerHTML = 'Error'; blessBtn.disabled = false; } }
+      });
+    }
+
+    function loadBlessings() {
+      const q = collection(db, 'artifacts', appId, 'public', 'data', 'blessings');
+      onSnapshot(q, (snapshot) => {
+        let blessings = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        blessings.sort((a, b) => b.timestamp - a.timestamp); 
+        if(!blessList) return;
+        blessList.innerHTML = '';
+        if (blessings.length === 0) {
+          blessList.innerHTML = `<p class="text-center text-gray-600 font-sans-clean text-[10px] tracking-[0.3em] uppercase py-12 col-span-2 w-full font-bold">Awaiting the first RSVP...</p>`;
+          return;
+        }
+        blessings.forEach(b => {
+          const div = document.createElement('div');
+          div.className = 'break-inside-avoid border border-white/5 bg-[#0a0a0a] p-6 rounded-lg relative mb-6 hover-trigger shadow-2xl';
+          let badgeHtml = '';
+          if(b.rsvp === "Attending") { badgeHtml = `<span class="absolute -top-3 left-6 bg-[#d4af37] text-black text-[8px] tracking-[0.2em] font-bold uppercase px-3 py-1 rounded-full shadow-[0_0_10px_#d4af37]">Attending</span>`; } 
+          else if (b.rsvp) { badgeHtml = `<span class="absolute -top-3 left-6 bg-white/10 text-gray-300 border border-white/20 text-[8px] tracking-[0.2em] font-bold uppercase px-3 py-1 rounded-full">Blessings Only</span>`; }
+          div.innerHTML = `
+            ${badgeHtml}
+            <i class="ph-light ph-quotes absolute top-4 right-4 text-2xl text-[#d4af37] opacity-20"></i>
+            <p class="font-editorial italic text-xl md:text-2xl mb-6 text-white leading-relaxed font-light mt-2 pr-4">"${b.message}"</p>
+            <p class="font-sans-clean text-[#d4af37] text-[10px] tracking-[0.3em] uppercase font-bold">— ${b.name}</p>
+          `;
+          blessList.appendChild(div);
+        });
+        ScrollTrigger.refresh();
+      }, (err) => { console.error("Fetch Error:", err); });
+    }
+  </script>
+</body>
+</html>
