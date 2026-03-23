@@ -46,24 +46,29 @@
       overflow-x: hidden;
       margin: 0;
       padding: 0;
-      cursor: none; 
+      cursor: auto; 
+    }
+
+    /* Show custom cursor ONLY on devices with a physical mouse */
+    @media (hover: hover) and (pointer: fine) {
+      body { cursor: none; }
+      #cursor-dot { display: block; }
+      #cursor-ring { display: block; }
     }
 
     /* Custom Luxury Cursor */
     #cursor-dot {
+      display: none;
       position: fixed; top: 0; left: 0; width: 4px; height: 4px;
       background-color: var(--color-gold-light); border-radius: 50%;
       pointer-events: none; z-index: 99999; transform: translate(-50%, -50%); mix-blend-mode: difference;
     }
     #cursor-ring {
+      display: none;
       position: fixed; top: 0; left: 0; width: 32px; height: 32px;
       border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 50%;
       pointer-events: none; z-index: 99998; transform: translate(-50%, -50%);
       transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
-    }
-    @media (hover: none) and (pointer: coarse) {
-      body { cursor: auto; }
-      #cursor-dot, #cursor-ring { display: none; }
     }
 
     /* Cinematic Film Grain Overlay */
@@ -281,7 +286,7 @@
           <!-- Groom -->
           <div class="flex flex-col gap-6 md:gap-8 w-full gsap-fade-up">
             <div class="w-full aspect-[3/4] bg-[#0a0a0a] p-2 border border-[#d4af37]/20 overflow-hidden">
-              <img src="Groom.jpeg" alt="Groom" class="img-parallax w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 object-top" onerror="this.src='https://images.unsplash.com/photo-1610174098634-1188092abde5?auto=format&fit=crop&q=80'"/>
+              <img src="https://i.pinimg.com/736x/f3/f2/15/f3f215326f285a3d254cd597273f48eb.jpg" alt="Groom" class="img-parallax w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 object-top" onerror="this.src='https://images.unsplash.com/photo-1610174098634-1188092abde5?auto=format&fit=crop&q=80'"/>
             </div>
             <div class="flex flex-col items-center lg:items-start text-center lg:text-left px-2">
               <p class="font-sans-clean text-[#d4af37] text-[8px] md:text-[9px] tracking-[0.5em] uppercase mb-3 md:mb-4 font-bold">
@@ -302,7 +307,7 @@
           <!-- Bride -->
           <div class="flex flex-col gap-6 md:gap-8 w-full lg:mt-40 gsap-fade-up">
             <div class="w-full aspect-[3/4] bg-[#0a0a0a] p-2 border border-[#d4af37]/20 overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1596450514735-717bdc676e1e?auto=format&fit=crop&q=80" alt="Bride" class="img-parallax w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 object-top" />
+              <img src="https://i.pinimg.com/736x/93/2b/22/932b221bbc63825cadb611cbaaba86d0.jpg" alt="Bride" class="img-parallax w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 object-top" />
             </div>
             <div class="flex flex-col items-center lg:items-end text-center lg:text-right px-2">
               <p class="font-sans-clean text-[#d4af37] text-[8px] md:text-[9px] tracking-[0.5em] uppercase mb-3 md:mb-4 font-bold">
@@ -870,31 +875,34 @@
     const cursorRing = document.getElementById('cursor-ring');
     let mouseX = window.innerWidth / 2; let mouseY = window.innerHeight / 2;
     let ringX = mouseX; let ringY = mouseY;
+    let isDesktopCursor = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      if(cursorDot) cursorDot.style.transform = `translate(calc(${mouseX}px - 50%), calc(${mouseY}px - 50%))`;
-    });
+    if (isDesktopCursor) {
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        if(cursorDot) cursorDot.style.transform = `translate(calc(${mouseX}px - 50%), calc(${mouseY}px - 50%))`;
+      });
 
-    function renderCursor() {
-      ringX += (mouseX - ringX) * 0.15; ringY += (mouseY - ringY) * 0.15;
-      if(cursorRing) cursorRing.style.transform = `translate(calc(${ringX}px - 50%), calc(${ringY}px - 50%))`;
+      function renderCursor() {
+        ringX += (mouseX - ringX) * 0.15; ringY += (mouseY - ringY) * 0.15;
+        if(cursorRing) cursorRing.style.transform = `translate(calc(${ringX}px - 50%), calc(${ringY}px - 50%))`;
+        requestAnimationFrame(renderCursor);
+      }
       requestAnimationFrame(renderCursor);
-    }
-    requestAnimationFrame(renderCursor);
 
-    document.querySelectorAll('.hover-trigger, a, button, input, textarea, label').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        if(!cursorRing) return;
-        cursorRing.style.width = '50px'; cursorRing.style.height = '50px';
-        cursorRing.style.borderColor = 'rgba(255,255,255,0.8)'; cursorRing.style.backgroundColor = 'rgba(255,255,255,0.1)';
+      document.querySelectorAll('.hover-trigger, a, button, input, textarea, label').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          if(!cursorRing) return;
+          cursorRing.style.width = '50px'; cursorRing.style.height = '50px';
+          cursorRing.style.borderColor = 'rgba(255,255,255,0.8)'; cursorRing.style.backgroundColor = 'rgba(255,255,255,0.1)';
+        });
+        el.addEventListener('mouseleave', () => {
+          if(!cursorRing) return;
+          cursorRing.style.width = '32px'; cursorRing.style.height = '32px';
+          cursorRing.style.borderColor = 'rgba(212, 175, 55, 0.5)'; cursorRing.style.backgroundColor = 'transparent';
+        });
       });
-      el.addEventListener('mouseleave', () => {
-        if(!cursorRing) return;
-        cursorRing.style.width = '32px'; cursorRing.style.height = '32px';
-        cursorRing.style.borderColor = 'rgba(212, 175, 55, 0.5)'; cursorRing.style.backgroundColor = 'transparent';
-      });
-    });
+    }
 
     /* =====================================
        SPLASH SCREEN & LOADING LOGIC
